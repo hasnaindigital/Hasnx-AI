@@ -5,9 +5,18 @@ const promptBox = document.getElementById("prompt");
 const sendButton = document.getElementById("send");
 const conversation = document.getElementById("conversation");
 const welcome = document.getElementById("welcome");
+const creatorPanel = document.getElementById("creatorPanel");
+const composerArea = document.querySelector(".composer-area");
+
+const websitePrompt = document.getElementById("websitePrompt");
+const generateButton = document.getElementById("generateWebsite");
+const creatorStatus = document.getElementById("creatorStatus");
+const websitePreview = document.getElementById("websitePreview");
+const downloadButton = document.getElementById("downloadWebsite");
 
 let currentMode = "chat";
 let messages = [];
+let generatedHTML = "";
 
 function addMessage(role, content) {
   const message = document.createElement("div");
@@ -67,6 +76,79 @@ async function sendMessage() {
   }
 }
 
+async function generateWebsite() {
+  const prompt = websitePrompt.value.trim();
+
+  if (!prompt || generateButton.disabled) return;
+
+  generateButton.disabled = true;
+  generateButton.textContent = "Creating...";
+  creatorStatus.textContent = "✦ Hasnx AI is building your website...";
+  downloadButton.disabled = true;
+  generatedHTML = "";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "generate_website",
+        prompt
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Website generation failed.");
+    }
+
+    let html = data.reply.trim();
+
+    html = html
+      .replace(/^```html\s*/i, "")
+      .replace(/^```\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
+
+    if (!/<html[\s>]/i.test(html) && !/<!doctype html/i.test(html)) {
+      throw new Error("The AI did not return a complete HTML website. Try again.");
+    }
+
+    generatedHTML = html;
+
+    // Render generated content in an isolated sandbox.
+    websitePreview.srcdoc = generatedHTML;
+
+    creatorStatus.textContent = "✓ Your website is ready! Preview it below.";
+    downloadButton.disabled = false;
+
+  } catch (error) {
+    creatorStatus.textContent = "Error: " + error.message;
+    console.error(error);
+  } finally {
+    generateButton.disabled = false;
+    generateButton.textContent = "✦ Generate Website";
+  }
+}
+
+function downloadWebsite() {
+  if (!generatedHTML) return;
+
+  const blob = new Blob([generatedHTML], {
+    type: "text/html"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "hasnx-ai-website.html";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
 sendButton.addEventListener("click", sendMessage);
 
 promptBox.addEventListener("keydown", event => {
@@ -76,6 +158,9 @@ promptBox.addEventListener("keydown", event => {
   }
 });
 
+generateButton.addEventListener("click", generateWebsite);
+downloadButton.addEventListener("click", downloadWebsite);
+
 document.querySelectorAll(".nav-item").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".nav-item").forEach(item =>
@@ -84,6 +169,17 @@ document.querySelectorAll(".nav-item").forEach(button => {
 
     button.classList.add("active");
     currentMode = button.dataset.mode;
+
+    const isWebsite = currentMode === "website";
+
+    creatorPanel.hidden = !isWebsite;
+    creatorPanel.style.display = isWebsite ? "block" : "none";
+
+    welcome.style.display = isWebsite ? "none" : "block";
+    conversation.style.display = isWebsite ? "none" :
+      (messages.length ? "block" : "none");
+
+    composerArea.style.display = isWebsite ? "none" : "block";
 
     promptBox.placeholder = {
       chat: "Ask Hasnx AI anything...",
@@ -107,6 +203,6 @@ document.getElementById("newChat").addEventListener("click", () => {
   messages = [];
   conversation.innerHTML = "";
   conversation.style.display = "none";
-  welcome.style.display = "block";
+  welcome.style.display = currentMode === "website" ? "none" : "block";
   promptBox.value = "";
 });
