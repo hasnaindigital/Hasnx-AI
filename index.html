@@ -1,115 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b14">
-  <meta name="description" content="Hasnx AI — a universal AI workspace for chat, research, coding and project creation.">
-  <title>Hasnx AI — Universal Workspace</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b13"><title>Hasnx AI — V2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="./" aria-label="Hasnx AI home">
-        <span class="brand-mark">H</span>
-        <span class="brand-copy"><strong>hasnx<span>ai</span></strong><small>UNIVERSAL WORKSPACE</small></span>
-      </a>
-      <button class="new-chat" id="newChatBtn"><span>＋</span> New chat</button>
-      <div class="side-label">WORKSPACE</div>
-      <button class="nav-item active" data-view="chat"><span class="nav-icon">◈</span> AI Workspace</button>
-      <button class="nav-item" data-view="projects"><span class="nav-icon">▤</span> My projects <span class="nav-count" id="projectCount">0</span></button>
-      <div class="side-label history-label">RECENT CHATS</div>
-      <div id="historyList" class="history-list"></div>
-      <div class="sidebar-bottom">
-        <div class="engine-status"><span class="status-dot"></span><span><b>AI engine</b><small id="connectionLabel">Checking connection…</small></span></div>
-        <button class="settings-link" id="settingsBtn">⚙ Settings & setup</button>
-        <div class="user-chip"><span class="avatar">H</span><span><b>Hasnx AI</b><small>V2 workspace</small></span><span class="online-dot"></span></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">H</div><div><b>Hasnx AI</b><small>UNIVERSAL WORKSPACE</small></div></div>
+    <button class="new-chat" id="newChat">＋ <span>New chat</span></button>
+    <div class="side-label">WORKSPACE</div>
+    <nav>
+      <button class="nav-item active" data-mode="chat">◈ <span>AI Assistant</span></button>
+      <button class="nav-item" data-mode="website">▤ <span>Website Creator</span></button>
+      <button class="nav-item" data-mode="app">▦ <span>App Creator</span></button>
+      <button class="nav-item" data-mode="game">◉ <span>Game Creator</span></button>
+      <button class="nav-item" data-mode="code">⌘ <span>Code Studio</span></button>
+    </nav>
+    <div class="side-label recent-label">RECENT CHATS</div>
+    <div id="history" class="history"></div>
+    <div class="sidebar-bottom"><div class="user-avatar">H</div><div><b>Hasnx AI V2</b><small>Personal workspace</small></div><span class="online-dot"></span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="modeLabel">AI Assistant</b></div><div class="top-actions"><span class="status"><i></i> V2 Workspace</span><button class="icon-btn" id="clearBtn" title="Clear conversation">↺</button></div></header>
+    <section class="welcome" id="welcome">
+      <div class="orb"><span>✦</span></div>
+      <div class="eyebrow">YOUR IDEAS, BUILT WITH AI</div>
+      <h1>What are we <em>creating</em> today?</h1>
+      <p>Ask anything, build projects, write code, or turn an idea into a working starting point.</p>
+      <div class="quick-grid">
+        <button class="quick-card" data-prompt="Create a modern responsive restaurant website with menu, gallery, about and contact sections." data-mode="website"><span>▤</span><b>Build a website</b><small>Responsive multi-page-ready website</small></button>
+        <button class="quick-card" data-prompt="Create a complete beginner-friendly Android app project plan and source code for a habit tracker." data-mode="app"><span>▦</span><b>Create an app</b><small>Plan features and generate source files</small></button>
+        <button class="quick-card" data-prompt="Create a playable 2D browser platform game with keyboard controls, levels and restart." data-mode="game"><span>◉</span><b>Make a game</b><small>Playable browser game project</small></button>
+        <button class="quick-card" data-prompt="Help me debug this code and explain the fix." data-mode="code"><span>⌘</span><b>Write or fix code</b><small>Debug, explain and improve code</small></button>
       </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <button class="icon-button mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
-        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="topTitle">AI Workspace</b></div>
-        <div class="top-actions">
-          <span class="model-pill"><span class="pulse-dot"></span> Universal engine</span>
-          <button class="icon-button" id="themeInfoBtn" title="About Hasnx AI">ⓘ</button>
-        </div>
-      </header>
-
-      <section class="view active" id="chatView">
-        <div class="welcome" id="welcome">
-          <div class="welcome-orb"><span>H</span><i></i></div>
-          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR UNIVERSAL AI WORKSPACE <span class="eyebrow-line"></span></div>
-          <h1>What can we <span>create</span><br>today?</h1>
-          <p>Ask anything, explore an idea, or build something from scratch.<br>One workspace. Many possibilities.</p>
-          <div class="suggestion-grid">
-            <button class="suggestion" data-prompt="Build a modern responsive portfolio website for a creative developer."><span class="suggestion-icon purple">▣</span><span><b>Build a website</b><small>Create a responsive website</small></span><span class="suggestion-arrow">↗</span></button>
-            <button class="suggestion" data-prompt="Create a playable 2D platform game with a player, platforms, coins, enemies and a restart button."><span class="suggestion-icon blue">◉</span><span><b>Create a game</b><small>Turn an idea into a game project</small></span><span class="suggestion-arrow">↗</span></button>
-            <button class="suggestion" data-prompt="Research the latest developments in artificial intelligence and cite your sources."><span class="suggestion-icon green">⌕</span><span><b>Research a topic</b><small>Find current information</small></span><span class="suggestion-arrow">↗</span></button>
-            <button class="suggestion" data-prompt="Create a useful productivity app with a clean interface and working features."><span class="suggestion-icon orange">⌘</span><span><b>Build an app</b><small>Generate a multi-file project</small></span><span class="suggestion-arrow">↗</span></button>
-          </div>
-        </div>
-
-        <div class="conversation" id="conversation" aria-live="polite"></div>
-        <div class="composer-wrap">
-          <div class="composer" id="composer">
-            <textarea id="promptInput" rows="1" placeholder="Message Hasnx AI… Ask, research, code or create anything." aria-label="Message Hasnx AI"></textarea>
-            <div class="composer-toolbar">
-              <div class="composer-tools">
-                <button class="tool-button" id="attachBtn" title="Attach a text or code file">＋ <span>Attach</span></button>
-                <input type="file" id="fileInput" hidden accept=".txt,.md,.html,.css,.js,.json,.py,.java,.cpp,.c,.cs,.xml,.csv,.sql">
-                <span class="tool-divider"></span>
-                <span class="mode-hint"><span class="sparkle">✳</span> Automatic task routing</span>
-              </div>
-              <button class="send-button" id="sendBtn" aria-label="Send message"><span>↑</span></button>
-            </div>
-          </div>
-          <div class="composer-foot">Hasnx AI can make mistakes. Review generated code before using it.</div>
-        </div>
-      </section>
-
-      <section class="view projects-view" id="projectsView">
-        <div class="page-heading"><div><div class="eyebrow left">YOUR CREATIONS</div><h2>My projects</h2><p>Continue working on projects you've created with Hasnx AI.</p></div><button class="primary-button" id="backToChat">＋ New project</button></div>
-        <div class="project-grid" id="projectGrid"></div>
-        <div class="empty-projects" id="emptyProjects"><div class="empty-icon">▤</div><h3>Your workspace is ready</h3><p>Describe something you want to build and your projects will appear here.</p><button class="primary-button" id="emptyCreateBtn">Create your first project</button></div>
-      </section>
-    </main>
-  </div>
-
-  <div class="project-drawer" id="projectDrawer" aria-hidden="true">
-    <div class="drawer-header"><div><div class="eyebrow left">PROJECT WORKSPACE</div><h2 id="drawerTitle">Your project</h2></div><button class="icon-button" id="closeDrawer" aria-label="Close project">×</button></div>
-    <div class="drawer-toolbar">
-      <div class="drawer-tabs"><button class="drawer-tab active" data-tab="preview">Preview</button><button class="drawer-tab" data-tab="files">Files <span id="fileCount">0</span></button></div>
-      <div class="drawer-actions"><button class="secondary-button" id="editProjectBtn">✎ Ask AI to edit</button><button class="primary-button small" id="downloadProjectBtn">↓ Download ZIP</button></div>
-    </div>
-    <div class="drawer-content">
-      <div class="drawer-panel active" id="previewPanel"><div class="preview-frame-wrap"><div class="preview-bar"><span></span><span></span><span></span><label id="previewLabel">Project preview</label><button id="refreshPreview">↻</button></div><iframe id="projectPreview" title="Generated project preview" sandbox="allow-scripts"></iframe><div class="preview-note" id="previewNote">Preview runs in a restricted browser frame. Download the project to use all files.</div></div></div>
-      <div class="drawer-panel" id="filesPanel"><div class="file-layout"><div class="file-list" id="fileList"></div><div class="file-code"><div class="code-header"><span id="selectedFileName">Select a file</span><button id="copyFileBtn">Copy code</button></div><pre><code id="selectedFileCode">Choose a file to inspect its contents.</code></pre></div></div></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <div class="modal-head"><div><div class="eyebrow left">CONFIGURATION</div><h2>Connect your AI engine</h2></div><button class="icon-button" id="closeSettings">×</button></div>
-      <p class="modal-intro">Your API keys stay on your Cloudflare Worker. Never paste secret keys into this website or GitHub.</p>
-      <label class="field-label" for="apiUrlInput">Cloudflare Worker URL</label>
-      <input class="text-field" id="apiUrlInput" placeholder="https://your-worker.workers.dev">
-      <div class="settings-help">Use the Worker URL ending in <code>.workers.dev</code>. The app adds the <code>/api</code> path automatically.</div>
-      <div class="settings-check" id="settingsCheck">Connection has not been tested yet.</div>
-      <div class="modal-actions"><button class="secondary-button" id="testConnectionBtn">Test connection</button><button class="primary-button" id="saveSettingsBtn">Save settings</button></div>
-      <div class="settings-divider"></div>
-      <h3>Backend services</h3>
-      <ul class="service-list"><li><span>Groq text model</span><b>Required</b></li><li><span>Cloudflare Workers AI</span><b>Image generation</b></li><li><span>Groq browser search</span><b>Research (model support)</b></li></ul>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="./script.js"></script>
-</body>
-</html>
+    </section>
+    <section class="conversation" id="conversation"></section>
+    <section class="project-panel hidden" id="projectPanel">
+      <div class="project-head"><div><span class="eyebrow">GENERATED WORKSPACE</span><h2 id="projectTitle">Your project</h2></div><div class="project-actions"><button class="soft-btn" id="previewBtn">↗ Preview</button><button class="primary-btn" id="downloadBtn">↓ Download ZIP</button></div></div>
+      <div class="project-body"><div class="file-list"><div class="file-heading">PROJECT FILES <span id="fileCount">0</span></div><div id="files"></div></div><div class="file-view"><div class="file-toolbar"><span id="currentFile">Select a file</span><button class="soft-btn" id="copyFile">Copy code</button></div><pre><code id="fileContent">Your generated files will appear here.</code></pre></div></div>
+    </section>
+    <footer class="composer-wrap">
+      <div class="mode-hint" id="modeHint">✦ AI Assistant · Ask a question or describe what you need.</div>
+      <div class="composer"><textarea id="prompt" rows="1" placeholder="Message Hasnx AI..."></textarea><div class="composer-bottom"><div class="composer-tools"><button id="attachBtn" title="Attach a text file">＋ Attach</button><input type="file" id="fileInput" hidden multiple><span>AI can make mistakes. Check important information.</span></div><button class="send-btn" id="sendBtn">Send <span>➤</span></button></div></div>
+    </footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal hidden" id="previewModal"><div class="modal-card"><div class="modal-head"><b>Project preview</b><button id="closePreview">✕</button></div><iframe id="previewFrame" sandbox="allow-scripts allow-forms allow-modals"></iframe></div></div>
+</body></html>
