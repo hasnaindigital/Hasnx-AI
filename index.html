@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hasnx AI is your creative workspace for building websites, games and apps.">
+  <title>Hasnx AI — Create Anything</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">H</div>
+        <div>
+          <h2>HASNX<span>AI</span></h2>
+          <small>CREATE ANYTHING</small>
+        </div>
+      </div>
+
+      <button class="new-project" id="newProject">+ New project</button>
+
+      <p class="side-label">WORKSPACE</p>
+      <button class="nav active" data-mode="website">🌐 Website builder</button>
+      <button class="nav" data-mode="game">🎮 Game creator</button>
+      <button class="nav" data-mode="app">📱 App creator</button>
+      <button class="nav" data-mode="code">💻 Code assistant</button>
+
+      <p class="side-label">YOUR SPACE</p>
+      <button class="nav" id="showProjects">📁 My projects</button>
+
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <span>Hasnx AI V1.0 · Preview</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="breadcrumb">Workspace / </span>
+          <strong id="modeName">Website builder</strong>
+        </div>
+        <div class="top-actions">
+          <span class="free-label">FREE EDITION</span>
+          <div class="avatar">H</div>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div class="eyebrow">✦ YOUR CREATIVE AI WORKSPACE</div>
+        <h1>Imagine it.<br><span>Let's create it.</span></h1>
+        <p>Describe your idea. Start building something amazing.</p>
+      </section>
+
+      <section class="builder">
+        <div class="prompt-panel">
+          <div class="panel-heading">
+            <span>✦ CREATE WITH HASNX</span>
+            <span class="model-label">V1 PREVIEW</span>
+          </div>
+
+          <label for="prompt">Describe what you want to build</label>
+          <textarea id="prompt" placeholder="Example: Create a modern restaurant website with a menu, food gallery and WhatsApp contact button..."></textarea>
+
+          <div class="prompt-bottom">
+            <span id="promptCount">0 characters</span>
+            <button id="generateBtn" class="generate-btn">Generate ↗</button>
+          </div>
+
+          <div class="suggestions">
+            <span>Try:</span>
+            <button class="suggestion">Restaurant website</button>
+            <button class="suggestion">Portfolio website</button>
+            <button class="suggestion">Business landing page</button>
+          </div>
+          <p id="message" class="message">Local template generator. AI connection coming next.</p>
+        </div>
+
+        <div class="preview-panel">
+          <div class="preview-header">
+            <div>
+              <span class="live-dot"></span>
+              <strong>Live preview</strong>
+            </div>
+            <div class="preview-actions">
+              <button id="refreshBtn" title="Refresh">↻</button>
+              <button id="downloadBtn">↓ Export</button>
+            </div>
+          </div>
+
+          <div class="preview-content">
+            <iframe id="preview" title="Generated project preview" sandbox="allow-scripts"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="code-panel">
+        <div class="code-header">
+          <div>
+            <strong>Generated project</strong>
+            <span class="code-subtitle">HTML preview source</span>
+          </div>
+          <button id="copyBtn">Copy code</button>
+        </div>
+        <pre><code id="codeOutput">// Your generated HTML will appear here.</code></pre>
+      </section>
+
+      <footer>
+        <span>HASNX AI © 2026</span>
+        <span>Built for creators, dreamers and developers.</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
