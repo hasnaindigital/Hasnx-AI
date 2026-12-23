@@ -148,15 +148,60 @@
     document.querySelectorAll(".drawer-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
     $("previewPanel").classList.toggle("active", tab === "preview"); $("filesPanel").classList.toggle("active", tab === "files");
   }
-  function renderPreview() {
-    if (!activeProject) return;
-    const htmlFile = activeProject.files.find(f => f.path === activeProject.previewFile) || activeProject.files.find(f => f.path.toLowerCase().endsWith(".html"));
-    const frame = $("projectPreview");
-    if (!htmlFile) { frame.srcdoc = "<body style='font:16px sans-serif;padding:30px'>No HTML preview is available for this project. Open Files or download the project.</body>"; $("previewNote").textContent = "This project does not contain an HTML entry point."; return; }
-    frame.srcdoc = htmlFile.content;
-    $("previewLabel").textContent = htmlFile.path;
-    $("previewNote").textContent = "Previewing the HTML entry file in a restricted browser frame. Other project files are included in the download.";
+ 
+function renderPreview() {
+  if (!activeProject) return;
+
+  const files = activeProject.files;
+
+  const normalize = path =>
+    path.split("?")[0].split("#")[0].replace(/^\.?\//, "");
+
+  const findFile = path => {
+    const clean = normalize(path);
+    return files.find(f => normalize(f.path) === clean)
+      || files.find(f => normalize(f.path).split("/").pop() === clean.split("/").pop());
+  };
+
+  const htmlFile =
+    findFile(activeProject.previewFile || "") ||
+    files.find(f => f.path.toLowerCase().endsWith(".html"));
+
+  const frame = $("projectPreview");
+
+  if (!htmlFile) {
+    frame.srcdoc = "<h2>No HTML preview available.</h2>";
+    return;
   }
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(htmlFile.content, "text/html");
+
+  doc.querySelectorAll('link[rel~="stylesheet"][href]').forEach(link => {
+    const file = findFile(link.getAttribute("href"));
+    if (!file) return;
+
+    const style = doc.createElement("style");
+    style.textContent = file.content.replace(/<\/style/gi, "<\\/style");
+    link.replaceWith(style);
+  });
+
+  doc.querySelectorAll("script[src]").forEach(script => {
+    const file = findFile(script.getAttribute("src"));
+    if (!file) return;
+
+    const replacement = doc.createElement("script");
+    replacement.textContent = file.content.replace(/<\/script/gi, "<\\/script");
+    script.replaceWith(replacement);
+  });
+
+  frame.srcdoc = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+
+  $("previewLabel").textContent = htmlFile.path;
+  $("previewNote").textContent =
+    "Previewing the complete project with local CSS and JavaScript files.";
+}
+
   async function downloadProject() {
     if (!activeProject) return;
     if (!window.JSZip) { toast("ZIP library unavailable. Try again when online."); return; }
