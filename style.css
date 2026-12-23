@@ -516,3 +516,123 @@ textarea::placeholder { color: #777d94; }
     flex-direction: column;
   }
 }
+
+/* HASNX AI V2 - 3D GAME STUDIO */
+
+.game-studio {
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 25px;
+  color: #f5f5ff;
+}
+
+.game-studio[hidden] {
+  display: none !important;
+}
+
+.game-studio-heading {
+  margin-bottom: 25px;
+}
+
+.game-studio-heading h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 10px 0;
+  letter-spacing: -1.5px;
+}
+
+.game-studio-heading > p:last-child {
+  color: #a6a8bd;
+}
+
+.game-generator,
+.game-editor {
+  padding: 20px;
+  background: #111525;
+  border: 1px solid #292f49;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+#gamePrompt,
+#gameEditPrompt {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  padding: 13px;
+  color: white;
+  background: #090d1a;
+  border: 1px solid #303953;
+  border-radius: 10px;
+  font: inherit;
+  outline: none;
+}
+
+#generateGame,
+#editGame,
+#downloadGame,
+#restartGame {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #7559ff, #3985ff);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+#gameStatus,
+#gameEditStatus {
+  color: #aeb4ce;
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+.game-preview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 12px;
+}
+
+#gameViewport {
+  width: 100%;
+  height: 520px;
+  position: relative;
+  overflow: hidden;
+  background: #080d19;
+  border: 1px solid #343b55;
+  border-radius: 16px;
+}
+
+#gameViewport canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#gameLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #aeb4ce;
+  pointer-events: none;
+}
+
+#editGame:disabled,
+#downloadGame:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .game-studio {
+    padding: 15px;
+  }
+
+  #gameViewport {
+    height: 380px;
+  }
+}
