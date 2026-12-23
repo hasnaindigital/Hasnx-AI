@@ -7,7 +7,7 @@ const conversation = document.getElementById("conversation");
 const welcome = document.getElementById("welcome");
 const creatorPanel = document.getElementById("creatorPanel");
 const composerArea = document.querySelector(".composer-area");
-
+const gameStudio = document.getElementById("gameStudio");
 const websitePrompt = document.getElementById("websitePrompt");
 const generateButton = document.getElementById("generateWebsite");
 const creatorStatus = document.getElementById("creatorStatus");
