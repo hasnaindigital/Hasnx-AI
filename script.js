@@ -224,7 +224,22 @@ document.querySelectorAll(".nav-item").forEach(button => {
     currentMode = button.dataset.mode;
 
     const isWebsite = currentMode === "website";
+const isWebsite = currentMode === "website";
+const isGame = currentMode === "game";
+const isCreator = isWebsite || isGame;
 
+creatorPanel.hidden = !isWebsite;
+creatorPanel.style.display = isWebsite ? "block" : "none";
+
+gameStudio.hidden = !isGame;
+gameStudio.style.display = isGame ? "block" : "none";
+
+welcome.style.display = isCreator ? "none" : "block";
+
+conversation.style.display = isCreator ? "none" :
+  (messages.length ? "block" : "none");
+
+composerArea.style.display = isCreator ? "none" : "block";
     creatorPanel.hidden = !isWebsite;
     creatorPanel.style.display = isWebsite ? "block" : "none";
 
