@@ -1,1 +1,227 @@
-:root{color-scheme:dark;--bg:#080b14;--panel:#0e1320;--panel2:#121a2a;--panel3:#172135;--line:#202b40;--text:#edf2ff;--muted:#8d9ab2;--accent:#8b7cff;--accent2:#5e8bff;--green:#48d6a0;--shadow:0 24px 80px #0008}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;font-size:14px}button,input,textarea{font:inherit}button{cursor:pointer}.app-shell{display:flex;min-height:100vh}.sidebar{width:254px;flex-shrink:0;background:#0a0e18;border-right:1px solid var(--line);padding:22px 15px 15px;display:flex;flex-direction:column;min-height:100vh}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);padding:0 8px 25px}.brand-mark{height:38px;width:38px;border-radius:12px;display:grid;place-items:center;font:700 22px "Space Grotesk";background:linear-gradient(145deg,#a18cff,#536fff);box-shadow:0 8px 24px #7467ff55}.brand-copy{display:flex;flex-direction:column;gap:2px}.brand-copy strong{font:700 21px "Space Grotesk";letter-spacing:-1px}.brand-copy strong span{color:#9d8cff}.brand-copy small{font-size:8px;letter-spacing:1.6px;color:#7886a2}.new-chat{height:42px;border:1px solid #343452;border-radius:10px;background:linear-gradient(100deg,#252344,#1a2035);color:#fff;text-align:left;padding:0 13px;font-weight:600;margin-bottom:28px}.new-chat span{font-size:20px;margin-right:9px;color:#b7aaff}.side-label{font-size:9px;font-weight:700;letter-spacing:1.7px;color:#68758f;padding:0 10px 10px}.nav-item{border:0;background:transparent;color:#aeb9ce;width:100%;height:39px;border-radius:8px;text-align:left;padding:0 11px;margin-bottom:4px;display:flex;align-items:center;gap:11px}.nav-item.active,.nav-item:hover{background:#171d30;color:#fff}.nav-item.active{box-shadow:inset 2px 0 #9886ff}.nav-icon{font-size:17px;color:#a493ff;width:16px}.nav-count{margin-left:auto;color:#8d9ab2;font-size:11px}.history-label{margin-top:25px}.history-list{overflow:auto;max-height:32vh}.history-item{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border:0;text-align:left;color:#8491a9;padding:9px 11px;border-radius:7px;font-size:12px}.history-item:hover{background:#151c2c;color:#fff}.sidebar-bottom{margin-top:auto}.engine-status{display:flex;align-items:center;gap:10px;padding:13px 9px;border-top:1px solid var(--line);margin-bottom:6px}.status-dot,.online-dot,.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #48d6a077}.engine-status span:last-child,.user-chip span:nth-child(2){display:flex;flex-direction:column;gap:3px}.engine-status b,.user-chip b{font-size:11px}.engine-status small,.user-chip small{font-size:10px;color:#7f8ba3}.settings-link{width:100%;background:none;border:0;color:#9aa7bd;text-align:left;padding:10px;border-radius:8px;font-size:12px}.settings-link:hover{background:#151c2c;color:white}.user-chip{display:flex;align-items:center;gap:9px;padding:12px 8px 3px;border-top:1px solid var(--line);margin-top:8px}.avatar{height:29px;width:29px;border-radius:50%;display:grid;place-items:center;background:#302a59;color:#c8beff;font-weight:700}.online-dot{margin-left:auto;width:6px;height:6px}.main-area{flex:1;min-width:0;position:relative}.topbar{height:62px;border-bottom:1px solid #1a2334;display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#090d17cc;backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}.breadcrumb{display:flex;gap:10px;align-items:center;color:#71809b;font-size:12px}.breadcrumb i{font-style:normal;color:#39445a}.breadcrumb b{color:#dce4f5;font-weight:600}.top-actions{display:flex;align-items:center;gap:12px}.model-pill{border:1px solid #27324a;background:#11192a;color:#aeb9ce;padding:7px 11px;border-radius:20px;font-size:10px}.pulse-dot{display:inline-block;margin-right:6px;width:6px;height:6px}.icon-button{height:34px;width:34px;border-radius:9px;border:1px solid transparent;background:transparent;color:#aab6cb;font-size:20px}.icon-button:hover{background:#1a2234;border-color:#2a3650;color:white}.mobile-menu{display:none}.view{display:none;min-height:calc(100vh - 62px)}.view.active{display:flex}.view#chatView{flex-direction:column;align-items:center;padding:0 24px 20px}.welcome{width:min(780px,100%);padding:58px 0 12px;text-align:center;margin:auto auto 0}.welcome-orb{height:54px;width:54px;border-radius:18px;background:linear-gradient(145deg,#a18cff,#586dff);display:grid;place-items:center;margin:0 auto 22px;box-shadow:0 12px 38px #766aff55;position:relative}.welcome-orb span{font:700 28px "Space Grotesk";color:#fff}.welcome-orb i{position:absolute;right:-4px;top:-4px;width:13px;height:13px;border-radius:50%;background:#55e0ae;border:3px solid var(--bg)}.eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;color:#9b8cff;font-size:9px;font-weight:700;letter-spacing:2px}.eyebrow.left{justify-content:flex-start}.eyebrow-line{height:1px;width:22px;background:#4e477d}.welcome h1{font:600 clamp(38px,5vw,57px)/1.08 "Space Grotesk";letter-spacing:-2.6px;margin:18px 0 13px}.welcome h1 span{background:linear-gradient(90deg,#a999ff,#6e9bff);background-clip:text;color:transparent}.welcome>p{color:#8f9bb1;line-height:1.7;font-size:13px;margin:0 0 30px}.suggestion-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}.suggestion{border:1px solid #202c42;background:linear-gradient(120deg,#111827,#0e1523);border-radius:12px;min-height:66px;padding:11px 13px;display:flex;align-items:center;gap:11px;color:var(--text);transition:.2s}.suggestion:hover{border-color:#6c63b5;transform:translateY(-2px);background:#171d31}.suggestion-icon{height:34px;width:34px;border-radius:10px;display:grid;place-items:center;font-size:18px}.suggestion-icon.purple{background:#332b59;color:#b8a8ff}.suggestion-icon.blue{background:#1e3558;color:#80b5ff}.suggestion-icon.green{background:#1d423c;color:#76e2b8}.suggestion-icon.orange{background:#493423;color:#ffbd81}.suggestion span:nth-child(2){display:flex;flex-direction:column;gap:4px}.suggestion b{font-size:11px}.suggestion small{font-size:10px;color:#8290a8}.suggestion-arrow{margin-left:auto;color:#75839c}.conversation{width:min(850px,100%);padding:24px 0 12px;display:flex;flex-direction:column;gap:22px;flex:1}.message{display:flex;gap:12px;align-items:flex-start;max-width:100%}.message.user{flex-direction:row-reverse}.message-avatar{width:29px;height:29px;flex:0 0 29px;border-radius:10px;display:grid;place-items:center;font:700 13px "Space Grotesk";background:#29254c;color:#bdb0ff}.message.user .message-avatar{background:#1b3555;color:#a9d0ff}.message-body{min-width:0;max-width:calc(100% - 45px)}.message.user .message-body{text-align:right}.message-name{font-size:10px;color:#8390a8;margin:0 0 6px}.message-text{font-size:13px;line-height:1.75;color:#dce4f3;white-space:pre-wrap;overflow-wrap:anywhere}.message.user .message-text{display:inline-block;text-align:left;background:#171e30;border:1px solid #26334b;border-radius:14px 4px 14px 14px;padding:11px 14px}.message-text pre{white-space:pre;overflow:auto;background:#080d17;border:1px solid #26334b;border-radius:9px;padding:13px;font-size:11px}.message-text code{font-family:ui-monospace,monospace}.message-text a{color:#9cafff}.message-meta{color:#71809a;font-size:10px;margin-top:8px}.thinking{display:flex;gap:5px;padding:12px 0}.thinking span{width:6px;height:6px;border-radius:50%;background:#9b8cff;animation:bounce 1s infinite}.thinking span:nth-child(2){animation-delay:.15s}.thinking span:nth-child(3){animation-delay:.3s}@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}.composer-wrap{width:min(850px,100%);margin:18px auto 0}.composer{border:1px solid #303b54;background:#101827;border-radius:16px;padding:12px 13px 9px;box-shadow:0 14px 40px #0004}.composer:focus-within{border-color:#766bc2;box-shadow:0 0 0 3px #8375ff15,0 14px 40px #0004}.composer textarea{display:block;width:100%;resize:none;max-height:170px;min-height:39px;border:0;outline:0;background:transparent;color:#f2f5ff;font-size:13px;line-height:1.6;padding:4px 3px}.composer textarea::placeholder{color:#71809a}.composer-toolbar{display:flex;justify-content:space-between;align-items:center;margin-top:7px}.composer-tools{display:flex;align-items:center;gap:10px}.tool-button{border:0;background:none;color:#9ba8bd;font-size:11px;padding:5px}.tool-button:hover{color:white}.tool-divider{height:15px;width:1px;background:#2b3549}.mode-hint{font-size:10px;color:#71809a}.sparkle{color:#a697ff;margin-right:4px}.send-button{height:32px;width:34px;border:0;border-radius:9px;background:linear-gradient(135deg,#9c89ff,#6487ff);color:white;font-size:22px;box-shadow:0 5px 15px #786cff55}.send-button:disabled{opacity:.4;cursor:not-allowed}.composer-foot{text-align:center;color:#66748c;font-size:9px;padding:9px}.attachment-chip{display:inline-flex;align-items:center;gap:6px;background:#202a3d;border:1px solid #35435c;border-radius:7px;padding:5px 8px;color:#b9c7df;font-size:10px;margin:0 0 7px}.attachment-chip button{background:none;border:0;color:#aab6c8}.projects-view{padding:46px clamp(20px,5vw,70px);flex-direction:column}.page-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}.page-heading h2{font:600 32px "Space Grotesk";margin:10px 0 6px;letter-spacing:-1px}.page-heading p{color:#8b98af;margin:0;font-size:12px}.primary-button,.secondary-button{border-radius:9px;padding:10px 14px;font-size:11px;font-weight:700}.primary-button{background:linear-gradient(110deg,#8e7bff,#5e83ff);border:1px solid #9989ff;color:white;box-shadow:0 6px 18px #766aff30}.primary-button:hover{filter:brightness(1.12)}.secondary-button{background:#151e2e;border:1px solid #2a3850;color:#c2cde0}.secondary-button:hover{background:#202b40}.primary-button.small{padding:8px 11px}.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.project-card{border:1px solid #243149;background:linear-gradient(140deg,#141d2d,#0e1522);border-radius:13px;padding:16px;text-align:left;color:var(--text);min-height:145px}.project-card:hover{border-color:#7167b4;transform:translateY(-2px)}.project-card .project-kind{font-size:9px;letter-spacing:1px;color:#a697ff;text-transform:uppercase}.project-card h3{font:600 16px "Space Grotesk";margin:12px 0 6px}.project-card p{color:#8592a9;font-size:11px;line-height:1.5;margin:0}.project-card small{display:block;color:#68758c;margin-top:15px;font-size:9px}.empty-projects{text-align:center;margin:auto;max-width:350px;color:#8b98af}.empty-projects h3{color:#e9efff;font:600 20px "Space Grotesk"}.empty-projects p{font-size:12px;line-height:1.6;margin-bottom:18px}.empty-icon{height:54px;width:54px;border-radius:16px;background:#1b2140;color:#a99bff;display:grid;place-items:center;font-size:25px;margin:auto}.project-drawer{position:fixed;z-index:20;inset:0 0 0 auto;width:min(760px,100%);background:#0b101b;border-left:1px solid #2b3850;box-shadow:var(--shadow);transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column}.project-drawer.open{transform:translateX(0)}.drawer-header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 15px;border-bottom:1px solid var(--line)}.drawer-header h2{font:600 20px "Space Grotesk";margin:7px 0 0}.drawer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line)}.drawer-tabs,.drawer-actions{display:flex;align-items:center;gap:7px}.drawer-tab{background:none;border:0;color:#8794ab;padding:8px 10px;font-size:11px;border-bottom:2px solid transparent}.drawer-tab.active{color:#e8eaff;border-color:#9989ff}.drawer-tab span{color:#8b82c9}.drawer-content{flex:1;min-height:0}.drawer-panel{display:none;height:100%}.drawer-panel.active{display:block}.preview-frame-wrap{height:100%;padding:14px;display:flex;flex-direction:column}.preview-bar{height:34px;border:1px solid #27354b;border-bottom:0;border-radius:9px 9px 0 0;background:#121b2b;display:flex;align-items:center;gap:6px;padding:0 11px}.preview-bar>span{height:7px;width:7px;border-radius:50%;background:#ff6f79}.preview-bar>span:nth-child(2){background:#f3c76b}.preview-bar>span:nth-child(3){background:#58d69b}.preview-bar label{margin-left:10px;color:#8190a8;font-size:10px}.preview-bar button{margin-left:auto;background:none;border:0;color:#aab6ca}.preview-frame-wrap iframe{width:100%;flex:1;min-height:220px;border:1px solid #27354b;background:white;border-radius:0 0 9px 9px}.preview-note{font-size:10px;color:#73819a;padding:8px 2px}.file-layout{height:100%;display:grid;grid-template-columns:190px 1fr}.file-list{border-right:1px solid var(--line);padding:12px;overflow:auto}.file-item{width:100%;border:0;background:none;color:#9aa8bf;padding:9px 8px;text-align:left;border-radius:7px;font:11px ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis}.file-item.active,.file-item:hover{background:#1a2437;color:#fff}.file-code{min-width:0;display:flex;flex-direction:column}.code-header{height:40px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#9aa8bf;font-size:10px}.code-header button{border:1px solid #33415b;border-radius:6px;background:#151e2e;color:#b9c5d9;font-size:9px;padding:5px 8px}.file-code pre{margin:0;padding:14px;overflow:auto;white-space:pre;flex:1;color:#d1d9eb;font:11px/1.65 ui-monospace,monospace}.modal-backdrop{position:fixed;z-index:30;inset:0;background:#03060dcc;display:none;place-items:center;padding:18px}.modal-backdrop.open{display:grid}.modal{width:min(490px,100%);border:1px solid #303d56;border-radius:16px;background:#101827;padding:22px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:flex-start}.modal h2{font:600 22px "Space Grotesk";margin:7px 0}.modal-intro{font-size:11px;line-height:1.6;color:#8997ae;margin:10px 0 20px}.field-label{display:block;color:#b9c5d9;font-size:10px;font-weight:700;margin-bottom:7px}.text-field{width:100%;border:1px solid #33415b;background:#0a111e;border-radius:8px;color:white;padding:11px;font-size:11px;outline:0}.text-field:focus{border-color:#9281ff}.settings-help{font-size:9px;color:#73819a;line-height:1.6;margin:7px 0 13px}.settings-help code{color:#b9adff}.settings-check{font-size:10px;color:#a3b0c5;padding:9px;border-radius:7px;background:#0b1321;margin:10px 0}.modal-actions{display:flex;justify-content:flex-end;gap:8px}.settings-divider{height:1px;background:var(--line);margin:20px 0 15px}.modal h3{font-size:12px;margin:0 0 10px}.service-list{padding:0;list-style:none;margin:0}.service-list li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e293c;font-size:10px;color:#a5b2c7}.service-list b{color:#7e8da8;font-weight:500}.toast{position:fixed;z-index:50;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e9edff;color:#17182b;border-radius:9px;padding:10px 15px;font-size:11px;font-weight:700;box-shadow:var(--shadow);transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.generated-image{max-width:min(100%,520px);border-radius:12px;border:1px solid #34415a;display:block;margin-top:10px}.image-download{display:inline-block;color:#b7aaff;margin-top:8px;font-size:11px}.error-text{color:#ff9da6}.attached-context{font-size:10px;color:#a5b4cb;background:#141e2e;padding:7px 9px;border-radius:7px;margin-bottom:8px}@media(max-width:760px){.sidebar{position:fixed;z-index:15;left:0;top:0;bottom:0;transform:translateX(-105%);transition:.25s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.mobile-menu{display:block}.topbar{padding:0 14px}.top-actions{gap:4px}.model-pill{font-size:9px;padding:6px 8px}.view#chatView{padding:0 14px 12px}.welcome{padding-top:40px}.welcome h1{font-size:42px}.suggestion-grid{grid-template-columns:1fr}.suggestion{min-height:58px}.composer-wrap{margin-top:10px}.mode-hint{display:none}.projects-view{padding:30px 18px}.page-heading{align-items:flex-start;flex-direction:column}.drawer-toolbar{align-items:flex-start;flex-direction:column}.drawer-actions{width:100%}.drawer-actions button{flex:1}.file-layout{grid-template-columns:120px 1fr}.drawer-header{padding:15px}.message-body{max-width:calc(100% - 42px)}}@media(max-height:720px){.welcome{padding-top:25px}.welcome-orb{height:45px;width:45px;margin-bottom:14px}.welcome h1{font-size:42px;margin:12px 0}.welcome>p{margin-bottom:20px}.suggestion{min-height:58px}}
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const STORAGE = { api: "hasnx_v2_api", chats: "hasnx_v2_chats", projects: "hasnx_v2_projects", current: "hasnx_v2_current" };
+  const DEFAULT_API = "https://hasnx-ai-backend.whitemoon482.workers.dev";
+  let apiBase = (localStorage.getItem(STORAGE.api) || DEFAULT_API).replace(/\/+$/, "");
+  let chats = readStore(STORAGE.chats, []);
+  let projects = readStore(STORAGE.projects, []);
+  let currentChat = localStorage.getItem(STORAGE.current) || makeId();
+  let attachedFile = null, activeProject = null, selectedFile = null, pendingEditProject = null, busy = false;
+
+  function readStore(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } }
+  function saveStore() {
+    localStorage.setItem(STORAGE.chats, JSON.stringify(chats.slice(-30)));
+    localStorage.setItem(STORAGE.projects, JSON.stringify(projects.slice(-50)));
+    localStorage.setItem(STORAGE.current, currentChat);
+    $("projectCount").textContent = projects.length;
+  }
+  function makeId() { return "hx_" + Math.random().toString(36).slice(2, 10); }
+  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function toast(message) { const el = $("toast"); el.textContent = message; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); }
+  function currentMessages() { let chat = chats.find(c => c.id === currentChat); if (!chat) { chat = {id:currentChat,title:"New chat",messages:[],updated:Date.now()}; chats.unshift(chat); } return chat; }
+  function renderHistory() {
+    $("historyList").innerHTML = chats.slice(0,12).map(c => `<button class="history-item" data-chat="${esc(c.id)}">${esc(c.title || "New chat")}</button>`).join("");
+    $("historyList").querySelectorAll("[data-chat]").forEach(b => b.addEventListener("click", () => openChat(b.dataset.chat)));
+  }
+  function showView(view) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    $(view === "projects" ? "projectsView" : "chatView").classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+    $("topTitle").textContent = view === "projects" ? "My projects" : "AI Workspace";
+    $("sidebar").classList.remove("open");
+    if (view === "projects") renderProjects();
+  }
+  function openChat(id) {
+    currentChat = id; localStorage.setItem(STORAGE.current, id);
+    $("welcome").style.display = "none"; $("conversation").innerHTML = "";
+    const chat = currentMessages();
+    chat.messages.forEach(m => renderMessage(m.role, m.content, false));
+    showView("chat"); saveStore();
+  }
+  function newChat() {
+    currentChat = makeId(); $("conversation").innerHTML = ""; $("welcome").style.display = "block";
+    currentMessages(); showView("chat"); saveStore(); renderHistory(); $("promptInput").focus();
+  }
+  function renderMessage(role, content, save = true) {
+    $("welcome").style.display = "none";
+    const row = document.createElement("div"); row.className = "message " + (role === "user" ? "user" : "assistant");
+    const avatar = document.createElement("div"); avatar.className = "message-avatar"; avatar.textContent = role === "user" ? "Y" : "H";
+    const body = document.createElement("div"); body.className = "message-body";
+    const name = document.createElement("div"); name.className = "message-name"; name.textContent = role === "user" ? "You" : "Hasnx AI";
+    const text = document.createElement("div"); text.className = "message-text"; text.innerHTML = safeMarkdown(content);
+    body.append(name, text); row.append(avatar, body); $("conversation").appendChild(row);
+    if (save) {
+      const chat = currentMessages(); chat.messages.push({role, content}); chat.updated = Date.now();
+      if (role === "user" && chat.title === "New chat") chat.title = content.slice(0, 48);
+      saveStore(); renderHistory();
+    }
+    $("conversation").scrollTop = $("conversation").scrollHeight;
+    return text;
+  }
+  function safeMarkdown(text) {
+    let s = esc(text);
+    s = s.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_,lang,code) => `<pre><code>${code}</code></pre>`);
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    s = s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/\*(.*?)\*/g, "<em>$1</em>");
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    return s.replace(/\n/g, "<br>");
+  }
+  function showThinking() {
+    const row = document.createElement("div"); row.className = "message assistant"; row.id = "thinkingRow";
+    row.innerHTML = '<div class="message-avatar">H</div><div class="message-body"><div class="message-name">Hasnx AI</div><div class="thinking"><span></span><span></span><span></span></div></div>';
+    $("conversation").appendChild(row); row.scrollIntoView({block:"end"});
+  }
+  function removeThinking() { $("thinkingRow")?.remove(); }
+  function setBusy(v) { busy = v; $("sendBtn").disabled = v; $("promptInput").disabled = v; }
+  async function callApi(payload) {
+    const res = await fetch(apiBase + "/api", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)});
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    return data;
+  }
+  async function sendMessage(override) {
+    if (busy) return;
+    const prompt = (override || $("promptInput").value).trim();
+    if (!prompt && !attachedFile) return;
+    const userContent = prompt + (attachedFile ? `\n\n[Attached file: ${attachedFile.name}]\n${attachedFile.content}` : "");
+    $("promptInput").value = ""; autoResize();
+    if (attachedFile) { const chip = $("attachmentChip"); chip?.remove(); }
+    renderMessage("user", prompt + (attachedFile ? `\n[Attached: ${attachedFile.name}]` : ""));
+    const attachment = attachedFile; attachedFile = null;
+    setBusy(true); showThinking();
+    try {
+      const history = currentMessages().messages.slice(-14).map(m => ({role:m.role,content:m.content.slice(0,7000)}));
+      const editFiles = pendingEditProject ? pendingEditProject.files : undefined;
+      pendingEditProject = null;
+      const result = await callApi({action:"agent", prompt:userContent, messages:history, existingFiles:editFiles});
+      removeThinking();
+      if (result.type === "image" && result.imageData) {
+        const msg = renderMessage("assistant", result.reply || "Your image is ready.");
+        const img = document.createElement("img"); img.className = "generated-image"; img.alt = "AI-generated image"; img.src = result.imageData; msg.appendChild(img);
+        const a = document.createElement("a"); a.className = "image-download"; a.href = result.imageData; a.download = "hasnx-ai-image.png"; a.textContent = "↓ Download image"; msg.appendChild(a);
+        currentMessages().messages[currentMessages().messages.length-1].content += "\n[Image generated]";
+      } else if (result.type === "project" && result.project) {
+        renderMessage("assistant", result.reply || "I've prepared your project. Open the workspace to preview files and download them.");
+        saveProject(result.project);
+      } else {
+        renderMessage("assistant", result.reply || "I couldn't create a response. Please try again.");
+      }
+    } catch (err) {
+      removeThinking(); renderMessage("assistant", "I couldn't complete that request: " + err.message + "\n\nCheck your Worker URL and backend configuration in Settings.");
+    } finally { setBusy(false); $("promptInput").focus(); saveStore(); }
+  }
+  function saveProject(project) {
+    if (!project || !Array.isArray(project.files)) return;
+    const normalized = {
+      id: makeId(), name: project.name || "Untitled project", kind: project.kind || "Project",
+      description: project.description || "Created with Hasnx AI", files: project.files.filter(f => f && typeof f.path === "string" && typeof f.content === "string").slice(0,30),
+      created: Date.now(), previewFile: project.previewFile || ""
+    };
+    projects.unshift(normalized); saveStore(); renderProjects(); openProject(normalized.id); toast("Project added to your workspace");
+  }
+  function renderProjects() {
+    $("projectCount").textContent = projects.length;
+    $("emptyProjects").style.display = projects.length ? "none" : "block";
+    $("projectGrid").innerHTML = projects.map(p => `<button class="project-card" data-project="${esc(p.id)}"><div class="project-kind">${esc(p.kind)}</div><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><small>${p.files.length} files · ${new Date(p.created).toLocaleDateString()}</small></button>`).join("");
+    $("projectGrid").querySelectorAll("[data-project]").forEach(b => b.addEventListener("click", () => openProject(b.dataset.project)));
+  }
+  function openProject(id) {
+    activeProject = projects.find(p => p.id === id); if (!activeProject) return;
+    $("drawerTitle").textContent = activeProject.name; $("fileCount").textContent = activeProject.files.length;
+    renderFileList(); selectFile(activeProject.files[0]?.path);
+    $("projectDrawer").classList.add("open"); $("projectDrawer").setAttribute("aria-hidden","false");
+    switchDrawerTab("preview"); renderPreview();
+  }
+  function closeProject() { $("projectDrawer").classList.remove("open"); $("projectDrawer").setAttribute("aria-hidden","true"); }
+  function renderFileList() {
+    $("fileList").innerHTML = (activeProject?.files || []).map(f => `<button class="file-item ${f.path===selectedFile?"active":""}" data-file="${esc(f.path)}">▤ ${esc(f.path)}</button>`).join("");
+    $("fileList").querySelectorAll("[data-file]").forEach(b => b.addEventListener("click", () => selectFile(b.dataset.file)));
+  }
+  function selectFile(path) {
+    selectedFile = path; const f = activeProject?.files.find(x => x.path === path);
+    $("selectedFileName").textContent = path || "Select a file"; $("selectedFileCode").textContent = f?.content || "No file selected.";
+    renderFileList();
+  }
+  function switchDrawerTab(tab) {
+    document.querySelectorAll(".drawer-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    $("previewPanel").classList.toggle("active", tab === "preview"); $("filesPanel").classList.toggle("active", tab === "files");
+  }
+  function renderPreview() {
+    if (!activeProject) return;
+    const htmlFile = activeProject.files.find(f => f.path === activeProject.previewFile) || activeProject.files.find(f => f.path.toLowerCase().endsWith(".html"));
+    const frame = $("projectPreview");
+    if (!htmlFile) { frame.srcdoc = "<body style='font:16px sans-serif;padding:30px'>No HTML preview is available for this project. Open Files or download the project.</body>"; $("previewNote").textContent = "This project does not contain an HTML entry point."; return; }
+    frame.srcdoc = htmlFile.content;
+    $("previewLabel").textContent = htmlFile.path;
+    $("previewNote").textContent = "Previewing the HTML entry file in a restricted browser frame. Other project files are included in the download.";
+  }
+  async function downloadProject() {
+    if (!activeProject) return;
+    if (!window.JSZip) { toast("ZIP library unavailable. Try again when online."); return; }
+    const zip = new JSZip();
+    activeProject.files.forEach(f => zip.file(f.path.replace(/^\/+/,""), f.content));
+    zip.file("HASNX-PROJECT-INFO.txt", `${activeProject.name}\n${activeProject.description}\nCreated with Hasnx AI V2.`);
+    const blob = await zip.generateAsync({type:"blob"});
+    const url = URL.createObjectURL(blob); const a = document.createElement("a");
+    a.href = url; a.download = (activeProject.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "hasnx-project") + ".zip";
+    a.click(); URL.revokeObjectURL(url); toast("Project ZIP downloaded");
+  }
+  function attachFile(file) {
+    const max = 120000;
+    if (file.size > max) { toast("Please attach a text/code file smaller than 120 KB."); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      attachedFile = {name:file.name,content:String(reader.result).slice(0,30000)};
+      let chip = $("attachmentChip");
+      if (!chip) { chip = document.createElement("div"); chip.id="attachmentChip"; chip.className="attachment-chip"; $("composer").insertBefore(chip,$("promptInput")); }
+      chip.innerHTML = `▤ ${esc(file.name)} <button type="button" aria-label="Remove attachment">×</button>`;
+      chip.querySelector("button").onclick = () => {attachedFile=null;chip.remove();};
+      toast("File attached");
+    };
+    reader.readAsText(file);
+  }
+  function autoResize() { const el=$("promptInput"); el.style.height="auto"; el.style.height=Math.min(el.scrollHeight,170)+"px"; }
+  async function testConnection() {
+    $("settingsCheck").textContent = "Testing connection…";
+    try {
+      const res = await fetch(apiBase + "/api/health");
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "Health check failed");
+      $("settingsCheck").textContent = "✓ Worker is reachable. AI keys are checked when a task runs.";
+      $("settingsCheck").style.color = "#68dfae";
+    } catch (e) {
+      $("settingsCheck").textContent = "Connection failed: " + e.message;
+      $("settingsCheck").style.color = "#ff9da6";
+    }
+  }
+  function settingsOpen() { $("apiUrlInput").value = apiBase; $("settingsModal").classList.add("open"); }
+  function settingsClose() { $("settingsModal").classList.remove("open"); }
+  function init() {
+    $("newChatBtn").onclick = newChat; $("backToChat").onclick = () => showView("chat"); $("emptyCreateBtn").onclick = () => showView("chat");
+    document.querySelectorAll(".nav-item").forEach(b => b.onclick = () => showView(b.dataset.view));
+    document.querySelectorAll(".suggestion").forEach(b => b.onclick = () => sendMessage(b.dataset.prompt));
+    $("sendBtn").onclick = () => sendMessage(); $("promptInput").addEventListener("input",autoResize);
+    $("promptInput").addEventListener("keydown",e => { if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();} });
+    $("attachBtn").onclick = () => $("fileInput").click(); $("fileInput").onchange = e => { if(e.target.files[0]) attachFile(e.target.files[0]); e.target.value=""; };
+    $("settingsBtn").onclick = settingsOpen; $("closeSettings").onclick = settingsClose; $("saveSettingsBtn").onclick = () => { apiBase=$("apiUrlInput").value.trim().replace(/\/+$/,""); localStorage.setItem(STORAGE.api,apiBase); settingsClose(); toast("Worker URL saved"); checkHealth(); };
+    $("testConnectionBtn").onclick = testConnection; $("closeDrawer").onclick = closeProject; $("downloadProjectBtn").onclick = downloadProject;
+    $("refreshPreview").onclick = renderPreview; $("editProjectBtn").onclick = () => { if(!activeProject)return; pendingEditProject = JSON.parse(JSON.stringify(activeProject)); closeProject(); $("promptInput").value = `Please edit my existing project "${activeProject.name}". Make these changes while preserving the rest of the project: `; $("promptInput").focus(); autoResize(); toast("Describe your changes, then send the message."); };
+    document.querySelectorAll(".drawer-tab").forEach(b=>b.onclick=()=>switchDrawerTab(b.dataset.tab));
+    $("copyFileBtn").onclick = async () => { try { await navigator.clipboard.writeText($("selectedFileCode").textContent); toast("File code copied"); } catch { toast("Clipboard access unavailable"); } };
+    $("settingsModal").addEventListener("click",e=>{if(e.target===$("settingsModal"))settingsClose();});
+    $("themeInfoBtn").onclick=()=>toast("Hasnx AI V2 · Universal AI workspace");
+    $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+    checkHealth(); renderHistory(); renderProjects();
+    const chat=currentMessages();
+    if(chat.messages.length){$("welcome").style.display="none";chat.messages.forEach(m=>renderMessage(m.role,m.content,false));}
+    else $("welcome").style.display="block";
+    saveStore();
+  }
+  async function checkHealth() {
+    try { const r=await fetch(apiBase+"/api/health"); const d=await r.json(); $("connectionLabel").textContent=d.ok?"Connected to Worker":"Worker unavailable"; }
+    catch { $("connectionLabel").textContent="Check setup"; }
+  }
+  init();
+})();
