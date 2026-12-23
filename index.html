@@ -55,7 +55,37 @@
         </div>
       </section>
 
-      <section class="conversation" id="conversation"></section>
+    
+<section class="creator-panel" id="creatorPanel" hidden>
+  <div class="creator-heading">
+    <p class="eyebrow">HASNX AI CREATOR ENGINE</p>
+    <h2>Turn your ideas into websites.</h2>
+    <p>Describe your dream website. Let AI build the first version.</p>
+  </div>
+
+  <div class="creator-box">
+    <textarea id="websitePrompt" rows="4"
+      placeholder="Example: Create a premium restaurant website with a menu, gallery, animations and contact section..."></textarea>
+    <button id="generateWebsite">✦ Generate Website</button>
+  </div>
+
+  <p id="creatorStatus">Your creative workspace is ready.</p>
+
+  <div class="preview-heading">
+    <h3>Live Preview</h3>
+    <button id="downloadWebsite" disabled>↓ Download HTML</button>
+  </div>
+
+  <iframe
+    id="websitePreview"
+    title="Generated website preview"
+    sandbox="allow-scripts"
+    srcdoc="<h2 style='font-family:Arial;text-align:center;margin-top:80px'>Your website preview will appear here.</h2>">
+  </iframe>
+</section>
+
+<section class="conversation" id="conversation"></section>
+
 
       <section class="composer-area">
         <div class="composer">
