@@ -99,6 +99,61 @@
   </iframe>
 </section>
 
+<!-- HASNX AI 3D GAME STUDIO -->
+<section class="game-studio" id="gameStudio" hidden>
+
+  <div class="game-studio-heading">
+    <p class="eyebrow">HASNX AI V2</p>
+    <h2>3D Game Studio</h2>
+    <p>Describe your dream 3D game and bring it to life.</p>
+  </div>
+
+  <div class="game-generator">
+    <textarea
+      id="gamePrompt"
+      rows="4"
+      placeholder="Example: Create an open-world 3D driving game with a city, roads, buildings and a controllable sports car..."></textarea>
+
+    <button id="generateGame">
+      ✦ Generate 3D Game
+    </button>
+  </div>
+
+  <p id="gameStatus">Your 3D workspace is ready.</p>
+
+  <div class="game-preview-heading">
+    <h3>Game Preview</h3>
+    <button id="restartGame">↻ Restart</button>
+  </div>
+
+  <div id="gameViewport">
+    <div id="gameLoading">
+      Your 3D game will appear here.
+    </div>
+  </div>
+
+  <div class="game-editor">
+    <h3>✦ Edit your game with AI</h3>
+
+    <textarea
+      id="gameEditPrompt"
+      rows="3"
+      placeholder="Example: Add more buildings and make the car faster..."></textarea>
+
+    <button id="editGame" disabled>
+      ✦ Edit Game
+    </button>
+
+    <p id="gameEditStatus">Generate a game first.</p>
+  </div>
+
+  <button id="downloadGame" disabled>
+    ↓ Download Game
+  </button>
+
+</section>
+<!-- END HASNX AI 3D GAME STUDIO -->
+
 <section class="conversation" id="conversation"></section>
 
 
