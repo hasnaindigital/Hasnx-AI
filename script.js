@@ -13,7 +13,9 @@ const generateButton = document.getElementById("generateWebsite");
 const creatorStatus = document.getElementById("creatorStatus");
 const websitePreview = document.getElementById("websitePreview");
 const downloadButton = document.getElementById("downloadWebsite");
-
+const editPrompt = document.getElementById("editPrompt");
+const editButton = document.getElementById("editWebsite");
+const editStatus = document.getElementById("editStatus");
 let currentMode = "chat";
 let messages = [];
 let generatedHTML = "";
@@ -131,7 +133,58 @@ async function generateWebsite() {
     generateButton.textContent = "✦ Generate Website";
   }
 }
+async function editWebsite() {
+  const prompt = editPrompt.value.trim();
 
+  if (!prompt || !generatedHTML || editButton.disabled) return;
+
+  editButton.disabled = true;
+  editButton.textContent = "Editing...";
+  editStatus.textContent = "✦ Hasnx AI is updating your website...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "edit_website",
+        prompt,
+        html: generatedHTML
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Website editing failed.");
+    }
+
+    let html = data.reply.trim();
+
+    html = html
+      .replace(/^```html\s*/i, "")
+      .replace(/^```\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
+
+    if (!/<html[\s>]/i.test(html) && !/<!doctype html/i.test(html)) {
+      throw new Error("AI did not return a complete HTML website.");
+    }
+
+    generatedHTML = html;
+    websitePreview.srcdoc = generatedHTML;
+
+    editStatus.textContent = "✓ Website updated successfully!";
+    editPrompt.value = "";
+
+  } catch (error) {
+    editStatus.textContent = "Error: " + error.message;
+    console.error(error);
+  } finally {
+    editButton.disabled = !generatedHTML;
+    editButton.textContent = "✦ Edit with AI";
+  }
+}
 function downloadWebsite() {
   if (!generatedHTML) return;
 
@@ -160,7 +213,7 @@ promptBox.addEventListener("keydown", event => {
 
 generateButton.addEventListener("click", generateWebsite);
 downloadButton.addEventListener("click", downloadWebsite);
-
+editButton.addEventListener("click", editWebsite);
 document.querySelectorAll(".nav-item").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".nav-item").forEach(item =>
