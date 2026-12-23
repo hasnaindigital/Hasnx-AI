@@ -456,6 +456,60 @@ textarea::placeholder { color: #777d94; }
   #websitePreview {
     height: 450px;
   }
+  /* AI WEBSITE EDITOR */
+
+.ai-editor {
+  margin: 24px 0;
+  padding: 20px;
+  background: #111525;
+  border: 1px solid #292f49;
+  border-radius: 18px;
+}
+
+.ai-editor h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.ai-editor p {
+  color: #a6a8bd;
+  font-size: 14px;
+}
+
+#editPrompt {
+  width: 100%;
+  min-height: 85px;
+  resize: vertical;
+  padding: 13px;
+  margin: 12px 0;
+  color: white;
+  background: #090d1a;
+  border: 1px solid #303953;
+  border-radius: 10px;
+  font: inherit;
+  outline: none;
+}
+
+#editWebsite {
+  display: block;
+  margin-left: auto;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #7559ff, #3985ff);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#editWebsite:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+#editStatus {
+  margin: 12px 0 0;
+}
 
   .preview-heading {
     align-items: flex-start;
