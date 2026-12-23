@@ -1,4 +1,6 @@
 
+const API_URL = "https://hasnx-ai-backend.whitemoon482.workers.dev/";
+
 const promptBox = document.getElementById("prompt");
 const sendButton = document.getElementById("send");
 const conversation = document.getElementById("conversation");
@@ -23,9 +25,9 @@ function addMessage(role, content) {
   conversation.scrollTop = conversation.scrollHeight;
 }
 
-function sendMessage() {
+async function sendMessage() {
   const prompt = promptBox.value.trim();
-  if (!prompt) return;
+  if (!prompt || sendButton.disabled) return;
 
   welcome.style.display = "none";
   conversation.style.display = "block";
@@ -34,23 +36,40 @@ function sendMessage() {
   messages.push({ role: "user", content: prompt });
 
   promptBox.value = "";
+  sendButton.disabled = true;
+  sendButton.textContent = "...";
 
-  const responses = {
-    chat: "I'm ready to help you think, learn and explore ideas. My real AI model connection is coming next.",
-    website: "Website Builder selected! Describe your website idea. The real generation engine will be connected in our next development step.",
-    code: "Code Assistant selected! Tell me what you want to code. Real code generation and debugging are coming next.",
-    game: "Game Creator selected! Describe your game idea. We'll build the game generation workspace next.",
-    image: "Image Studio selected! Image generation integration is planned for a future update.",
-    research: "Research mode selected! Web research and source analysis will be added in a future update."
-  };
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: messages.slice(-12)
+      })
+    });
 
-  addMessage("ai", responses[currentMode]);
-  messages.push({ role: "assistant", content: responses[currentMode] });
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI request failed.");
+    }
+
+    addMessage("ai", data.reply);
+    messages.push({ role: "assistant", content: data.reply });
+
+  } catch (error) {
+    messages.pop();
+    addMessage("ai", "Sorry! I couldn't connect right now. Please try again.");
+    console.error(error);
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "↑";
+  }
 }
 
 sendButton.addEventListener("click", sendMessage);
 
-promptBox.addEventListener("keydown", (event) => {
+promptBox.addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
     sendMessage();
@@ -59,9 +78,9 @@ promptBox.addEventListener("keydown", (event) => {
 
 document.querySelectorAll(".nav-item").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".nav-item").forEach(item => {
-      item.classList.remove("active");
-    });
+    document.querySelectorAll(".nav-item").forEach(item =>
+      item.classList.remove("active")
+    );
 
     button.classList.add("active");
     currentMode = button.dataset.mode;
